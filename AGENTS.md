@@ -142,12 +142,12 @@ tools/check_references.sh                   # no internal references (patterns i
 | --- | --- |
 | Camera spec | `CAMERA[:color=NAME][:depth=NAME][:segmenter=NAME]`, defaults `color`, `depth`, `sam3` |
 | Output | `<camera>/tapnext/tracks`: one `sensor_msgs/PointCloud2` per frame (x y z u v track_id object_id visible, 32 B a point) |
-| Queryable | `<camera>/tapnext/queries` (JSON: points by hand, seeding source `sam3`/`none`, clear) |
-| Status | `tapnext` on `<camera>/diagnostics` |
+| Queryable | `xblick/<domain>/<camera>/tapnext/queries` (JSON: points by hand, seeding source `sam3`/`none`, clear) |
+| Status | `tapnext` on `/diagnostics`, `hardware_id` the camera |
 | `--points-per-object` / `--forget` / `--margin` | 32 / 6 s / 4 px |
 | `--max-tracks` / `--history` / `--checkpoint` | 1024 / 60 / `256` |
 | `--refill` / `--catchup-stride` / `--max-catchup` | 0.5 / 2 / 30 steps |
 | `--max-offset-ms` | 20 (fixed) |
 | `--max-hz` / `--local` / `--device` / `--compile` | every frame / `auto` / `cuda` / `default` (`none`: off) |
-| Core | `xblick>=0.5.14,<0.6` (pyproject; the core's Python package, `durchblick` up to 0.3 and `blick` in 0.4) |
+| Core | `xblick>=0.6,<0.7` (pyproject; the core's Python package, `durchblick` up to 0.3 and `blick` in 0.4) |
 | Environment | `UV` (setup), `CUDA_MPS_PIPE_DIRECTORY` (MPS expected), `XBLICK_HOME`, `XDG_CACHE_HOME` (cache directory) |

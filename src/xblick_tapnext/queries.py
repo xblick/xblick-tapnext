@@ -1,5 +1,5 @@
 """xblick-tapnext-queries: asks or tells a running xblick-tapnext over its queryable
-``<camera>/<node>/queries``.
+``xblick/<domain>/<camera>/<node>/queries`` (a key of the node itself, below the ROS domain).
 
     xblick-tapnext-queries --camera cam/azurekinect                        # the node's state
     xblick-tapnext-queries --camera cam/azurekinect --json '{"points": [[320, 240]]}'
@@ -25,7 +25,7 @@ import json
 import sys
 import time
 
-QUERIES = "queries"  # <camera>/<node>/queries
+QUERIES = "queries"  # xblick/<domain>/<camera>/<node>/queries (topics.own)
 ASK_AGAIN_S = 0.2  # a query that reached no queryable: asked again after this
 SOURCES = ("sam3", "none")
 
@@ -68,12 +68,13 @@ def main(argv=None) -> int:
                         help="seconds to wait for the answer (the node answers at once, points within 2 s)")
     add_arguments(parser)
     args = parser.parse_args(argv)
-    key = f"{topics.check_name(args.camera)}/{args.node}/{QUERIES}"
+    name = f"{topics.check_name(args.camera)}/{args.node}/{QUERIES}"
     payload = None
     if args.json:
         parse(json.loads(args.json))  # fails here, not in the node
         payload = args.json
     session = open_from_args(args)
+    key = topics.own(topics.domain_of(session), name)  # xblick/<domain>/<camera>/<node>/queries
     try:
         # right after the session opens a query reaches no queryable yet: asked again until an answer or the timeout
         # replies(): Zenoh does not always end a query at its timeout (the core's AGENTS.md, "Traps")

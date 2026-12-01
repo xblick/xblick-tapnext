@@ -112,7 +112,7 @@ of their object. If the tracker saw such a track inside the mask of another obje
 belongs to that object. The node compares at the positions of the result's own frame, not at the newest ones. The
 object gets new points only by the normal seeding rule, and the adopted tracks count.
 
-## The queryable `<camera>/tapnext/queries`
+## The queryable `xblick/<domain>/<camera>/tapnext/queries`
 
 A query without a payload returns the state of the node. A query with a JSON payload is one of three requests.
 
@@ -154,7 +154,7 @@ The client `xblick-tapnext-queries` sends these queries.
 
 ## The status
 
-The node publishes the status `tapnext` on `<camera>/diagnostics` once a second. It contains:
+The node publishes the status `tapnext` on `/diagnostics` (`hardware_id` the camera) once a second. It contains:
 
 - the frames per second and the milliseconds per frame,
 - the tracks and the visible tracks per frame,

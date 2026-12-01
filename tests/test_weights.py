@@ -313,7 +313,9 @@ def started(monkeypatch, tmp_path):
 def test_no_download_ends_at_once_naming_the_missing_files(home, server, stand_in, started, capsys):
     start, kept = started
     assert node.main([*start, "--no-download"]) == 1
-    err = capsys.readouterr().err.strip().splitlines()
+    # the core's lines naming the session's ROS 2 node and the parameters' node (xblick 0.6) are not the node's
+    err = [line for line in capsys.readouterr().err.strip().splitlines()
+           if ": ROS 2 node " not in line and ": in ROS 2 as node " not in line]
     assert len(err) == 1 and all(path.name in err[0] for path in stand_in) and command() in err[0]
     assert server.gets == [] and not any(path.exists() for path in stand_in)
     # a read-only parameter, as every start option; --download-only is a mode of the command line, no parameter

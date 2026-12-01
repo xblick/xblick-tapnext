@@ -18,8 +18,8 @@ the node places the points on the objects that an xblick-sam3 instance segments.
 | Topic | Message type | Content |
 | --- | --- | --- |
 | `<camera>/tapnext/tracks` | point cloud stream | One point per track: `x, y, z`, `u, v`, `track_id`, `object_id`, `visible`. |
-| `<camera>/tapnext/queries` | queryable, JSON | The state of the node. A payload adds points by hand, switches the seeding or clears the tracks. |
-| `<camera>/diagnostics` | `diagnostic_msgs/DiagnosticArray` | The status `tapnext`, once a second. |
+| `xblick/<domain>/<camera>/tapnext/queries` | queryable, JSON (a key of the node, below the ROS domain) | The state of the node. A payload adds points by hand, switches the seeding or clears the tracks. |
+| `/diagnostics` | `diagnostic_msgs/DiagnosticArray` | The status `tapnext`, once a second, `hardware_id` the camera. |
 
 The node reads a colour stream with its `camera_info`, a depth stream in the geometry of the colour camera, and
 the instance image of xblick-sam3. Every cloud has the stamp and the camera frame of its colour frame.
@@ -30,7 +30,7 @@ Details: [docs/tracks.md](docs/tracks.md).
 
 - Linux on x86-64 and an NVIDIA GPU with driver 580 or newer (PyTorch for CUDA 13). The node needs about 1.7 GB
   of VRAM with the checkpoint 256 and 2.6 GB with 512.
-- Durchblick's Python package `xblick` 0.5 or newer, below 0.6. The setup script installs it from PyPI.
+- Durchblick's Python package `xblick` 0.6 or newer, below 0.7. The setup script installs it from PyPI.
 - git and [uv](https://docs.astral.sh/uv/). Step 1 of the installation installs them.
 - About 6 GB of disk for `.venv` and 5 GB for the checkpoints.
 - A [xblick-sam3](https://github.com/xblick/xblick-sam3) instance on the same camera, unless
@@ -69,7 +69,7 @@ Details: [docs/tracks.md](docs/tracks.md).
 4. Install the core's command `xblick` with the viewer, video files and webcams. uv puts it on `PATH`.
 
    ```bash
-   uv tool install "xblick[rerun,video,cam]>=0.5,<0.6"
+   uv tool install "xblick[rerun,video,cam]>=0.6,<0.7"
    ```
 
 5. Start the node on a video, without a camera. Any short video works, for example one from a phone. Run each

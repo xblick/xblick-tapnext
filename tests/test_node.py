@@ -15,6 +15,7 @@ import numpy as np
 import pytest
 import torch
 import xblick as db
+from xblick import topics
 from xblick.session import open_session, replies, timed_out
 
 from xblick_tapnext.model import CHECKPOINTS
@@ -57,7 +58,8 @@ def test_queries_are_answered_at_once_while_the_model_works():
 
     def ask(payload=None):
         began = time.monotonic()
-        got = replies(session, f"{CAM}/tapnext/queries", 5.0, **({"payload": payload} if payload else {}))
+        key = topics.own(topics.domain_of(session), f"{CAM}/tapnext/queries")
+        got = replies(session, key, 5.0, **({"payload": payload} if payload else {}))
         took = time.monotonic() - began
         assert not any(r.err is not None and timed_out(r) for r in got), "".join(output)
         assert len(got) == 1, "".join(output)

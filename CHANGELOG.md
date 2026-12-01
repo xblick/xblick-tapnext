@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.3.0 (prepared, not released)
+
+### Changed
+
+- Durchblick 0.6 (`xblick>=0.6,<0.7`): every topic is in the format of ROS 2 Lyrical on `rmw_zenoh`, and a node of
+  0.6 exchanges no data with programs of 0.5. The status goes to ROS's `/diagnostics` with the camera as its
+  `hardware_id` (was `<camera>/diagnostics`).
+- The queryable moved below the ROS domain: `xblick/<domain>/<camera>/<node>/queries` (was
+  `<camera>/<node>/queries`). `xblick-tapnext-queries` asks there; a client of its own builds the key with
+  `xblick.topics.own(topics.domain_of(session), ...)`.
+
 ## 0.2.9 (2026-11-26)
 
 Slot trackers whose steps wait for nothing, and TensorRT engines for trackers stepped together.

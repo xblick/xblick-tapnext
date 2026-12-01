@@ -22,12 +22,12 @@ the frame and in its camera frame:
   (0: an empty cloud), in the order of their track ids.
 
 Tracks begin on the segmenter's objects (seeding.py: --points-per-object spread over its mask, --margin inside it) or by
-hand over the queryable ``<camera>/<node>/queries`` (queries.py), which also switches the seeding and clears the tracks
-(answered at once, also while the model works; points within QUERY_WAIT_S); they end as tracks.py tells (hidden or their
-object unseen for --forget seconds, drifted out of their mask). A segmenter's mask comes some frames after its frame:
-its new points are followed from that frame to the newest in a state of their own first (model.Catchup), then go into
-the tracker's. Frames per second, the time a frame takes, tracks and visible tracks go to ``<camera>/diagnostics``
-(status ``<node>``) once a second.
+hand over the queryable ``xblick/<domain>/<camera>/<node>/queries`` (queries.py), which also switches the seeding
+and clears the tracks (answered at once, also while the model works; points within QUERY_WAIT_S); they end as
+tracks.py tells (hidden or their object unseen for --forget seconds, drifted out of their mask). A segmenter's mask
+comes some frames after its frame: its new points are followed from that frame to the newest in a state of their own
+first (model.Catchup), then go into the tracker's. Frames per second, the time a frame takes, tracks and visible
+tracks go to ``/diagnostics`` (status ``<node>``, ``hardware_id`` the camera) once a second.
 
 Weights (weights.py; in the node's cache directory ~/.cache/xblick/tapnext, or --weights-dir): a missing checkpoint is
 downloaded at the start, before the model loads; --no-download ends the node instead. ``xblick-tapnext --download-only
@@ -286,7 +286,7 @@ def main(argv=None) -> int:
             state["tracks"].end(slots)
             counts["freed"] += len(slots)
 
-    key = f"{camera}/{args.node}/{QUERIES}"
+    key = topics.own(topics.domain_of(session), f"{camera}/{args.node}/{QUERIES}")  # xblick/<domain>/...
 
     class Waiting:
         """A points query until the loop put its points in the tracker (answered with their track ids) or its
