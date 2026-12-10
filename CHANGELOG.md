@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.3.0 (prepared, not released)
+## 0.3.0 (2026-12-10)
 
 ### Changed
 
