@@ -713,7 +713,7 @@ wheels = [
 
 [[package]]
 name = "xblick"
-version = "0.5.14"
+version = "0.6.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "eclipse-zenoh" },
@@ -722,14 +722,14 @@ dependencies = [
     { name = "rich" },
     { name = "textual" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/51/d2/576c8978b23f6dd7f7a13203c8fe6edcf5fccd9e4ca30bfd465a183ab3ca/xblick-0.5.14.tar.gz", hash = "sha256:2e123c426f04ee6d4a6c66d987c61131a64d7058ff0a0ae5686f74a25f716c96", size = 858315, upload-time = "2026-11-15T12:42:57.68Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/65/e3/2d9f5ffed3fc4d8e92716ad112dad012269c7113a19ae573d33ebc3a0c7b/xblick-0.6.0.tar.gz", hash = "sha256:76fd4316041e879ec5c576753b894eddf2865066af003df43d7ad5e661705e5c", size = 1472038, upload-time = "2026-12-10T12:38:07.146Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/e0/19/4018c0f07779c20239851947a6dfba4ea862aaf3ca8f4de63c94bc2ddfd8/xblick-0.5.14-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:52e23f3ccbe46fc4f3ab58887e51a0f120ff580a95b726929f4e5343e72b0c2b", size = 562500, upload-time = "2026-11-15T12:42:54.762Z" },
+    { url = "https://files.pythonhosted.org/packages/d8/c8/35e0e35434ac82c8a27e92695fcec330c0ba491437ded95c8c873a74d813/xblick-0.6.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:a1aafa8661d61488e17af6de5a87d72318cf9132709907213428f197685ae17d", size = 829452, upload-time = "2026-12-10T12:38:03.605Z" },
 ]
 
 [[package]]
 name = "xblick-tapnext"
-version = "0.2.9"
+version = "0.3.0"
 source = { editable = "." }
 dependencies = [
     { name = "einops" },
@@ -759,7 +759,7 @@ requires-dist = [
     { name = "torch", specifier = ">=2.10", index = "https://download.pytorch.org/whl/cu130" },
     { name = "torch-tensorrt", marker = "extra == 'trt'", specifier = ">=2.14,<2.15", index = "https://download.pytorch.org/whl/cu130" },
     { name = "torchvision", index = "https://download.pytorch.org/whl/cu130" },
-    { name = "xblick", specifier = ">=0.5.14,<0.6" },
+    { name = "xblick", specifier = ">=0.6,<0.7" },
 ]
 provides-extras = ["trt"]
 
